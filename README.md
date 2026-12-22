@@ -1,12 +1,12 @@
 # Partii
 
-Sport, Wintersport und Minispiele für Windows — gesteuert mit Android-Handy oder dem iPhone-Webcontroller.
+Sport, Wintersport und Minispiele für Windows. Dein Handy wird über den Browser zur Fernbedienung.
 
 ## Download
 
 - **[Windows-Launcher](https://github.com/total-restart/partii-downloads/releases/latest/download/Partii-Launcher.exe)**
-- **[Aktuelle Version und Android-App](https://github.com/total-restart/partii-downloads/releases/latest)**
-- **[iPhone-Webcontroller für Safari](https://total-restart.github.io/partii-downloads/)**
+- **[Webcontroller für Android und iPhone](https://total-restart.github.io/partii-downloads/)**
+- [Optionale Android-App und Versionshinweise](https://github.com/total-restart/partii-downloads/releases/latest)
 
 Die kleine `Partii-Launcher.exe` kann direkt an Freunde geschickt werden. Sie lädt das Spiel
 beim ersten Start und anschließend nur geänderte Dateien. Bereits installierte Inhalte
@@ -16,17 +16,18 @@ lassen sich über „Offline starten“ öffnen.
 
 1. **Zuerst am PC anmelden.** Benutzername und Passwort eingeben oder ein Konto erstellen
    und die E-Mail mit dem zugesandten Code bestätigen. Passwort-Wiederherstellung ist eingebaut.
-2. **Danach erscheint der QR-Code.** Android: aktuelle Partii-App öffnen und scannen.
-   iPhone: am PC „iPhone / Safari“ auswählen, den Code mit der iPhone-Kamera öffnen und
-   „Bewegungen erlauben & verbinden“ antippen.
-3. **Das Handy übernimmt den PC-Account automatisch.** Eine zusätzliche Anmeldung auf dem
-   Handy ist beim Koppeln nicht nötig. Das Passwort und die PC-Anmeldesitzung werden nicht
-   auf das Handy kopiert; das Handy erhält eine eigene Sitzung desselben Kontos.
+2. **Web-QR-Code mit der Handykamera scannen.** Öffne den Link in Chrome auf Android oder Safari auf dem iPhone.
+   Tippe auf „Bewegungen erlauben & verbinden“ und erlaube den Sensorzugriff. Lass den Browser beim Spielen im Vordergrund.
+3. **Das Handy übernimmt dein PC-Konto.** Jeder Spieler scannt den Code seines eigenen PCs.
+   Der Code und der kopierte Verbindungslink sind persönlich. Teile mit Freunden nur die allgemeinen Downloadlinks.
+4. **Zum ersten Mal im Browser?** Für Schlägerspiele kannst du direkt auf dem Handy „Jetzt kalibrieren“ wählen.
 
 Das Handy bedient den Menüzeiger und die Spiele. Im PC-Menü funktioniert auch die Maus.
-Android und PC müssen für die lokale Steuerung im selben Netzwerk sein. Für die erste
-Kontoanmeldung und die automatische Kontoverknüpfung ist Internet erforderlich.
-Der Safari-Verbindungsweg benötigt auch während des Spielens Internet.
+Der Webcontroller braucht auf PC und Handy Internet. Bei Problemen mit der Kamera kannst du
+am PC „Link kopieren“ und im Webcontroller „Link einfügen“ wählen. „Neuer Code“ trennt die bisherige Verbindung.
+
+Für die lokale Steuerung im selben WLAN kannst du „Zur Android-App“ wählen und den neuen QR-Code
+in der Partii-App scannen. Die erste Anmeldung und die Kontoübernahme brauchen Internet.
 
 ## Dein Konto auf dem Handy
 
@@ -36,7 +37,7 @@ Abmeldung oder manuelle Anmeldung an einem anderen Konto wird nicht von der lauf
 PC-Verbindung rückgängig gemacht. Ein bewusstes erneutes Koppeln per QR-Code übernimmt
 wieder den Account des PCs.
 
-Android speichert die Anmeldung im geschützten Gerätespeicher, Safari in einem
+Die Android-App speichert die Anmeldung im geschützten Gerätespeicher, die Webversion in einem
 verschlüsselten, auf diese Website beschränkten Browserspeicher. Die Sitzung auf dem Handy
 bleibt von einer PC-Abmeldung unabhängig. Wer Browserdaten löscht oder einen privaten
 Browsermodus verwendet, muss gegebenenfalls erneut koppeln.
@@ -46,15 +47,10 @@ Beim ersten PC-Login kann ein neues Profil begonnen oder der lokale Gastspielsta
 Käufe werden serverseitig geprüft; bei widersprüchlichen Spielständen ist eine Auswahl nötig.
 Bereits gespeicherte PC-Profile und Android-Inhalte können auch offline weiterverwendet werden.
 
-## Updates und iPhone
+## Updates
 
-Den bestehenden Windows-Launcher weiterverwenden. Die Android-App prüft Inhalte und native
-Updates. Neue Sensor- oder Kontofunktionen können eine neue APK benötigen; Android bestätigt
-deren Installation. Für die automatische Kontoverknüpfung mindestens **PC/Android 0.37.1** verwenden.
-
-Safari kann über „Teilen → Zum Home-Bildschirm“ abgelegt werden. Es ist eine Webversion,
-keine native App-Store-App. Reale iPhone-Spieltests bleiben nötig; das freie Supabase-Kontingent
-begrenzt die Echtzeitlast.
+Den bestehenden Windows-Launcher weiterverwenden. Der Webcontroller lädt die aktuellen Bedienelemente beim Öffnen.
+Eine ältere, bereits geöffnete Seite bei Bedarf neu laden. Die optionale Android-App prüft beim Start auf Updates.
 
 ## Entwicklungsstand und Quellcode
 
