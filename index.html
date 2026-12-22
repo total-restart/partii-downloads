@@ -1,1 +1,73 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e4ece7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Partii"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://aipxossxcxvqvjaruusy.supabase.co wss://aipxossxcxvqvjaruusy.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; media-src 'self' blob:"><title>Partii Controller</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="web.css"><script defer src="controller.js"></script><script type="module" src="web.js"></script></head><body><header><button id="profile" aria-label="Partii-Konto">●</button><span class="brand">PARTII</span><button id="menu" aria-label="Zurück oder Menü">‹</button></header><section id="connect"><span class="tag">DEIN CONTROLLER</span><h1>Bereit für die nächste Runde?</h1><p>Am PC beim Verbinden <strong>iPhone / Safari</strong> wählen und den QR-Code mit der iPhone-Kamera öffnen.</p><div class="pair-actions"><button id="scan">▣ QR-Code scannen</button><button id="paste-open">Link einfügen</button></div><div id="paste-panel" hidden><label for="pair-link">Safari-Verbindungslink vom PC</label><input id="pair-link" type="url" autocomplete="off" spellcheck="false"><button id="paste-use">Code übernehmen</button></div><button id="enable" class="primary">Bewegungen erlauben & verbinden</button><p id="status">PC und iPhone brauchen für diesen Weg Internet.</p><p class="footnote">Zum Installieren in Safari: Teilen → Zum Home-Bildschirm. Im Spiel bleibt diese Seite geöffnet.</p></section><main id="controls" hidden aria-live="polite"></main><footer id="hint"></footer><dialog id="scanner"><h1>Handy verbinden</h1><video id="scanner-video" autoplay muted playsinline></video><p id="scanner-message" role="status"></p><button id="scanner-close">Zurück</button></dialog><dialog id="account"><div id="account-content"></div><button id="close-account">Zurück</button></dialog></body></html>
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e4ece7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Partii">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://aipxossxcxvqvjaruusy.supabase.co wss://aipxossxcxvqvjaruusy.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; media-src 'self' blob:; worker-src 'self'">
+  <title>Partii Controller</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css?v=57b4611a96f4">
+  <link rel="stylesheet" href="web.css?v=84176cea5209">
+  <script defer src="controller.js?v=54f7069459bd"></script>
+  <script type="module" src="web.js?v=5e5074dd8e96"></script>
+</head>
+<body>
+  <header>
+    <button id="profile" aria-label="Partii-Konto">●</button>
+    <span class="brand">PARTII</span>
+    <button id="menu" aria-label="Zurück oder Menü" hidden>‹</button>
+  </header>
+  <section id="connect" aria-labelledby="pair-title">
+    <div class="pair-intro">
+      <svg class="pair-icon" viewBox="0 0 124 90" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M37 78h28M51 64v14"/>
+        <rect x="7" y="12" width="87" height="52" rx="8" fill="#faf8e9"/>
+        <path d="M29 36a31 31 0 0 1 43 0M38 44a19 19 0 0 1 25 0" stroke="#35856f" stroke-width="5"/>
+        <circle cx="50.5" cy="51" r="3.5" fill="#35856f" stroke="none"/>
+        <g transform="rotate(10 94 56)">
+          <rect x="77" y="26" width="34" height="58" rx="8" fill="#ffd575"/>
+          <path d="M90 33h8M91 77h6"/>
+          <path d="m88 55 5 5 8-11"/>
+        </g>
+      </svg>
+      <span class="tag">WEB-CONTROLLER</span>
+      <h1 id="pair-title">Handy verbinden</h1>
+      <p id="pair-guide">Melde dich in Partii am PC an und scanne den Web-QR-Code auf dem Bildschirm.</p>
+    </div>
+    <div class="pair-steps">
+      <button id="enable" class="primary" hidden>Bewegungen erlauben &amp; verbinden</button>
+      <div class="pair-actions">
+        <button id="scan" class="primary">QR-Code scannen</button>
+        <button id="paste-open" aria-expanded="false" aria-controls="paste-panel">Link einfügen</button>
+      </div>
+      <div id="paste-panel" hidden>
+        <label for="pair-link">Web-Link vom PC</label>
+        <input id="pair-link" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="https://…" maxlength="512">
+        <button id="paste-use">Code übernehmen</button>
+      </div>
+      <p id="status" role="status">Für den Web-QR-Code brauchen PC und Handy Internet.</p>
+    </div>
+  </section>
+  <aside id="connection-issue" role="status" hidden></aside>
+  <aside id="sensor-issue" hidden>
+    <p id="sensor-message" role="status"></p><button id="retry-motion">Erneut prüfen</button>
+  </aside>
+  <main id="controls" hidden aria-live="polite"></main>
+  <footer id="hint"></footer>
+  <dialog id="scanner" aria-labelledby="scanner-title">
+    <h1 id="scanner-title">Handy verbinden</h1>
+    <video id="scanner-video" autoplay muted playsinline></video>
+    <p id="scanner-message" role="status"></p>
+    <button id="scanner-close">Zurück</button>
+  </dialog>
+  <dialog id="account">
+    <div id="account-content"></div>
+    <button id="close-account">Zurück</button>
+  </dialog>
+</body>
+</html>
